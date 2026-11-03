@@ -630,7 +630,7 @@ var Component = class {
 */
 var Runtime = class {
 	constructor() {
-		this.version = "1.0.0-alpha.4";
+		this.version = "1.0.0-alpha.5";
 		this.componentRegistry = [];
 		this.components = {};
 		this.mutationObserver = new MutationObserver(this.mutationObserverHandler.bind(this));
