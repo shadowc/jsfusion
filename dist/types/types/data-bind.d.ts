@@ -7,7 +7,7 @@ export interface IDataBindStrategy {
     componentName: string;
     propName: string;
 }
-export declare type DataBindHandlerCollection = {
+export type DataBindHandlerCollection = {
     [index: string]: IBindStrategyHandler;
 };
 export interface IDataBindHandlerCollection {

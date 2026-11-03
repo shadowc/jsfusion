@@ -3,12 +3,12 @@ import { EventHandlerCallback, EventHandlerCollection } from './data-on';
 export interface DeferredPropValueType {
     '#parentProp': string;
 }
-export declare type BasicPropType = StringConstructor | NumberConstructor | BooleanConstructor | object;
-export declare type BasicPropValueType = null | string | number | boolean | object | DeferredPropValueType;
-export declare type DOMComponentProps = {
+export type BasicPropType = StringConstructor | NumberConstructor | BooleanConstructor | object;
+export type BasicPropValueType = null | string | number | boolean | object | DeferredPropValueType;
+export type DOMComponentProps = {
     [index: string]: BasicPropValueType | BasicPropValueType[];
 };
-export declare type DOMPropComplexDefinition = {
+export type DOMPropComplexDefinition = {
     [index: string]: DOMComponentProps;
 };
 export interface IComponentPropsCollection extends DOMComponentProps {
@@ -20,17 +20,17 @@ export interface PropType {
     defaultValue?: BasicPropValueType | BasicPropValueType[];
     required?: boolean;
 }
-export declare type IPropTypes = {
+export type IPropTypes = {
     [name: string]: PropType;
 };
-export declare type IComponentCollection = {
+export type IComponentCollection = {
     [name: string]: IComponent;
 };
-export declare type IRefCollection = {
+export type IRefCollection = {
     [name: string]: HTMLElement | HTMLElement[];
 };
-export declare type SideEffectCallBack = (propValue: BasicPropValueType | BasicPropValueType[]) => void;
-export declare type IPropSideEffectCollection = {
+export type SideEffectCallBack = (propValue: BasicPropValueType | BasicPropValueType[]) => void;
+export type IPropSideEffectCollection = {
     [propName: string]: SideEffectCallBack[];
 };
 export interface IComponent {

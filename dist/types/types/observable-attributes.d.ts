@@ -1,5 +1,5 @@
 import { IAttributeHandler } from './attribute-handler';
-export declare type ObservableAttributeCollection = {
+export type ObservableAttributeCollection = {
     [index: string]: IAttributeHandler;
 };
 export interface IObservableAttributes {

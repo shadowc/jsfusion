@@ -2,12 +2,12 @@ import { IObservableAttributes } from './observable-attributes';
 import { IComponentClass, IComponent } from './component';
 import { IBindStrategyHandler, IDataBindHandlerCollection } from './data-bind';
 import { IAttributeHandler } from './attribute-handler';
-export declare type ComponentRegistry = Array<{
+export type ComponentRegistry = Array<{
     name: string;
     component: IComponent;
     node: Element;
 }>;
-export declare type ComponentCollection = {
+export type ComponentCollection = {
     [index: string]: IComponentClass;
 };
 export interface IRuntime {

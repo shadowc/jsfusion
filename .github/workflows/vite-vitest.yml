@@ -1,4 +1,4 @@
-name: NodeJS with Webpack
+name: NodeJS with Vite
 
 on:
     push:
@@ -12,13 +12,13 @@ jobs:
 
         strategy:
             matrix:
-                node-version: [24.x]
+                node-version: [24.x, 26.x]
 
         steps:
-            - uses: actions/checkout@v2
+            - uses: actions/checkout@v6
 
             - name: Use Node.js ${{ matrix.node-version }}
-              uses: actions/setup-node@v1
+              uses: actions/setup-node@v7
               with:
                   node-version: ${{ matrix.node-version }}
 
@@ -27,24 +27,24 @@ jobs:
                   npm install
                   npm run prerelease
 
-    jest:
+    test:
         needs: build
 
         runs-on: ubuntu-latest
 
         strategy:
             matrix:
-                node-version: [ 24.x ]
+                node-version: [24.x, 26.x]
 
         steps:
-            - uses: actions/checkout@v2
+            - uses: actions/checkout@v6
 
             - name: Use Node.js ${{ matrix.node-version }}
-              uses: actions/setup-node@v1
+              uses: actions/setup-node@v7
               with:
                     node-version: ${{ matrix.node-version }}
 
-            - name: jest
+            - name: vitest
               run: |
                   npm install
                   npm run test
