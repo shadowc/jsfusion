@@ -70,7 +70,12 @@ export class Runtime implements IRuntime {
             const components = document.body.querySelectorAll('*['+attributeName+']');
 
             components.forEach((componentElement) => {
-                this.observableAttributes.attributes[attributeName].handleAttribute(attributeName, <HTMLElement>componentElement);
+                try {
+                    this.observableAttributes.attributes[attributeName].handleAttribute(attributeName, <HTMLElement>componentElement);
+                } catch (e) {
+                    // Logger does nothing in production, but this error should still show up
+                    console.error(`Error processing ${attributeName} on`, componentElement, e);
+                }
             });
         });
 
@@ -123,8 +128,13 @@ export class Runtime implements IRuntime {
 
     private flushCreatedComponentQueue() {
         while (this.createdComponentsQueue.length) {
-            const component = this.createdComponentsQueue.pop();
-            (component as IComponent).onCreated();
+            const component = this.createdComponentsQueue.pop() as IComponent;
+
+            try {
+                component.onCreated();
+            } catch (e) {
+                console.error(`Error in onCreated of "${component.componentName}" on`, component.element, e);
+            }
         }
     }
     

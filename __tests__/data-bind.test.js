@@ -1,4 +1,5 @@
 import { Runtime } from '../dist/runtime.min';
+import { assertStartLogsError } from './helpers/assert-start-logs-error';
 import CounterComponent from "./components/counter-component";
 
 import './helpers/mutation-observer-mock';
@@ -12,9 +13,7 @@ beforeEach(() => {
 it('Errors when we pass a bad syntax for a data-bind attribute', () => {
     document.body.innerHTML = '<div data-bind="bad data bind prop"></div>';
 
-    expect(() => {
-        JsFusion.start();
-    }).toThrow();
+    assertStartLogsError(JsFusion);
 });
 
 it('Errors when a strategy we pass wasn\'t registered as a valid strategy', () => {
@@ -22,9 +21,7 @@ it('Errors when a strategy we pass wasn\'t registered as a valid strategy', () =
 
     document.body.innerHTML = '<div data-component="counter" data-bind="innerHTML:counter.counter"></div>';
 
-    expect(() => {
-        JsFusion.start();
-    }).toThrow();
+    assertStartLogsError(JsFusion);
 });
 
 it('Errors when the bind component doesn\'t exist.', () => {
@@ -32,9 +29,7 @@ it('Errors when the bind component doesn\'t exist.', () => {
 
     document.body.innerHTML = '<div data-component="counter" data-bind="text:otherComponent.counter"></div>';
 
-    expect(() => {
-        JsFusion.start();
-    }).toThrow();
+    assertStartLogsError(JsFusion);
 });
 
 it('Errors when the bind prop doesn\'t exist.', () => {
@@ -42,9 +37,7 @@ it('Errors when the bind prop doesn\'t exist.', () => {
 
     document.body.innerHTML = '<div data-component="counter" data-bind="text:counter.otherText"></div>';
 
-    expect(() => {
-        JsFusion.start();
-    }).toThrow();
+    assertStartLogsError(JsFusion);
 });
 
 it('Should bind a prop to a text and display it in the DOM', () => {

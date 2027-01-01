@@ -1,5 +1,6 @@
-import { Runtime } from '../dist/runtime.min';
+import { Runtime, Component } from '../dist/runtime.min';
 import LifecycleComponent from './components/lifecycle-component';
+import { assertStartLogsError } from './helpers/assert-start-logs-error';
 
 import './helpers/mutation-observer-mock';
 
@@ -15,6 +16,21 @@ it('Calls onCreated when a component is instantiated', () => {
     document.body.innerHTML = '<div id="lifeCycle" data-component="lifeCycle"></div>';
 
     JsFusion.start();
+
+    expect(document.getElementById('on-created').innerHTML).toBe('Component Created');
+});
+
+it('Calls onCreated on the rest of the components when one of them throws', () => {
+    JsFusion.registerComponent('lifeCycle', LifecycleComponent);
+    JsFusion.registerComponent('failing', class extends Component {
+        onCreated() {
+            throw new Error('Failed to create');
+        }
+    });
+
+    document.body.innerHTML = '<div data-component="lifeCycle"></div><div data-component="failing"></div>';
+
+    assertStartLogsError(JsFusion);
 
     expect(document.getElementById('on-created').innerHTML).toBe('Component Created');
 });

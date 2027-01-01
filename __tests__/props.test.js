@@ -1,6 +1,7 @@
 import { Runtime } from '../dist/runtime.min';
 import ComponentRequiredPropType from './components/component-required-propType';
 import { assertComponentRegistry } from './helpers/assert-component-helpers';
+import { assertStartLogsError } from './helpers/assert-start-logs-error';
 
 import './helpers/mutation-observer-mock';
 
@@ -216,9 +217,7 @@ it('Errors when a component has 2 parents and we set a prop to a parent componen
     <div id="childComponent" data-component="childComponent" data-props=\'{ "counter": { "#parentProp": "counter" } }\'></div>
 </div>`;
 
-    expect(() => {
-        JsFusion.start();
-    }).toThrow();
+    assertStartLogsError(JsFusion);
 
     // text style
     document.body.innerHTML = `
@@ -226,9 +225,7 @@ it('Errors when a component has 2 parents and we set a prop to a parent componen
     <div id="childComponent" data-component="childComponent" data-props="counter: #parentProp.counter"></div>
 </div>`;
 
-    expect(() => {
-        JsFusion.start();
-    }).toThrow();
+    assertStartLogsError(JsFusion);
 });
 
 it('Can set the component props to one of 2 parent components props', () => {
@@ -285,9 +282,7 @@ it('Errors when we set a deferred prop with a component with no parent', () => {
     document.body.innerHTML = `
 <div id="basicComponent" data-component="parentComponent" data-props=\'{ "counter": { "#parentProp": "counter" } }\'></div>`;
 
-    expect(() => {
-        JsFusion.start();
-    }).toThrow();
+    assertStartLogsError(JsFusion);
 });
 
 it('Errors when we set a deferred prop with a component with the wrong parent', () => {
@@ -299,9 +294,7 @@ it('Errors when we set a deferred prop with a component with the wrong parent', 
     <div id="childComponent" data-component="childComponent" data-props=\'{ "counter": { "#parentProp": "otherComponent.counter" } }\'></div>
 </div>`;
 
-    expect(() => {
-        JsFusion.start();
-    }).toThrow();
+    assertStartLogsError(JsFusion);
 });
 
 it('Can set a deferred prop on a component with one parent using the parent\'s name', () => {
@@ -355,9 +348,7 @@ it('Errors when a prop is defined with the wrong component name', () => {
     document.body.innerHTML = `
 <div id="basicComponent" data-component="basicComponent" data-props="otherComponent.counter: 5"></div>`;
 
-    expect(() => {
-        JsFusion.start();
-    }).toThrow();
+    assertStartLogsError(JsFusion);
 });
 
 it('Errors when a prop is defined without component name and 2 components are defined', () => {
@@ -367,9 +358,7 @@ it('Errors when a prop is defined without component name and 2 components are de
     document.body.innerHTML = `
 <div id="basicComponent" data-component="basicComponent childComponent" data-props="counter: 5, counter: 3"></div>`;
 
-    expect(() => {
-        JsFusion.start();
-    }).toThrow();
+    assertStartLogsError(JsFusion);
 });
 
 it('Changes the prop attribute when I change a prop from JavaScript', () => {

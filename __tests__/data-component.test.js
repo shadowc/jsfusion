@@ -1,5 +1,6 @@
 import { Runtime } from '../dist/runtime.min';
 import { assertComponents, assertComponentRegistry } from './helpers/assert-component-helpers';
+import { assertStartLogsError } from './helpers/assert-start-logs-error';
 import BasicComponent from './components/basic-component';
 import OtherBasicComponent from './components/basic-component';
 
@@ -43,7 +44,7 @@ it('Errors when instantiating a component with bad data', () => {
 
     document.body.innerHTML = '<div data-component=\'{ "badProperty": true }\'></div>';
 
-    expect(() => { JsFusion.start(); }).toThrow();
+    assertStartLogsError(JsFusion);
 });
 
 it('Errors when trying to instantiate a component that was not registered', () => {
@@ -51,7 +52,7 @@ it('Errors when trying to instantiate a component that was not registered', () =
 
     document.body.innerHTML = '<div data-component="nonExistentComponent"></div>';
 
-    expect(() => { JsFusion.start(); }).toThrow();
+    assertStartLogsError(JsFusion);
 });
 
 it('Can correctly register 2 components into a single element by space separated string', () => {
@@ -191,7 +192,5 @@ it('Cannot instantiate the same component twice', () => {
 
     document.body.innerHTML = '<div data-component="basicComponent basicComponent"></div>';
 
-    expect(() => {
-        JsFusion.start();
-    }).toThrow();
+    assertStartLogsError(JsFusion);
 });
