@@ -5,6 +5,7 @@ import ComponentRequiredDefaultPropType from './components/component-required-de
 import ComponentDefaultPropType from './components/component-default-propType';
 import CounterComponent from './components/counter-component';
 import { assertComponentRegistry } from './helpers/assert-component-helpers';
+import { assertStartLogsError } from './helpers/assert-start-logs-error';
 
 import './helpers/mutation-observer-mock';
 
@@ -19,9 +20,7 @@ it('Errors when passing the wrong type of data-props', () => {
 
     document.body.innerHTML = '<div data-component="basicComponent" data-props="someString"></div>';
 
-    expect(() => {
-        JsFusion.start();
-    }).toThrow();
+    assertStartLogsError(JsFusion);
 });
 
 it('Errors when propTypes is an array', () => {
@@ -29,9 +28,7 @@ it('Errors when propTypes is an array', () => {
 
     document.body.innerHTML = '<div data-component="basicComponent" data-props=\'["someString"]\'></div>';
 
-    expect(() => {
-        JsFusion.start();
-    }).toThrow();
+    assertStartLogsError(JsFusion);
 });
 
 it('Errors when data props is not in the same element as component', () => {
@@ -39,9 +36,7 @@ it('Errors when data props is not in the same element as component', () => {
 
     document.body.innerHTML = '<div data-component="basicComponent"><div  data-props=\'{}\'></div></div>';
 
-    expect(() => {
-        JsFusion.start();
-    }).toThrow();
+    assertStartLogsError(JsFusion);
 });
 
 it('Bypasses nonexistent props if passed to component', () => {
@@ -103,9 +98,7 @@ it('Errors when a prop type string is assigned to a prop type number', () => {
 
     document.body.innerHTML = '<div id="myComponent" data-component="basicComponent" data-props=\'{ "counter": "3" }\'></div>';
 
-    expect(() => {
-        JsFusion.start();
-    }).toThrow();
+    assertStartLogsError(JsFusion);
 });
 
 it('Errors when a prop type boolean is passed to a prop type number', () => {
@@ -113,9 +106,7 @@ it('Errors when a prop type boolean is passed to a prop type number', () => {
 
     document.body.innerHTML = '<div id="myComponent" data-component="basicComponent" data-props=\'{ "counter": true }\'></div>';
 
-    expect(() => {
-        JsFusion.start();
-    }).toThrow();
+    assertStartLogsError(JsFusion);
 });
 
 it('Errors when a prop type array is passed to a prop type number', ()=> {
@@ -123,9 +114,7 @@ it('Errors when a prop type array is passed to a prop type number', ()=> {
 
     document.body.innerHTML = '<div id="myComponent" data-component="basicComponent" data-props=\'{ "counter": [ 1 ] }\'></div>';
 
-    expect(() => {
-        JsFusion.start();
-    }).toThrow();
+    assertStartLogsError(JsFusion);
 });
 
 it('Errors when a prop type object is passed to a prop type number', ()=> {
@@ -133,9 +122,7 @@ it('Errors when a prop type object is passed to a prop type number', ()=> {
 
     document.body.innerHTML = '<div id="myComponent" data-component="basicComponent" data-props=\'{ "counter": { "value": 1 } }\'></div>';
 
-    expect(() => {
-        JsFusion.start();
-    }).toThrow();
+    assertStartLogsError(JsFusion);
 });
 
 it('Allows a component to be passed multiple props', () => {
@@ -173,9 +160,7 @@ it('Errors when passing one set of props to a case with 2 components', () => {
         data-props=\'{ "counter": 3, "aString": "hello", "aBoolean": true, "anArray": [1, 2, 3], "anObject": { "value": 1 } }\'
     ></div>`;
 
-    expect(() => {
-        JsFusion.start();
-    }).toThrow();
+    assertStartLogsError(JsFusion);
 });
 
 it('Allows 2 components to instantiate with their props', () => {
@@ -211,9 +196,7 @@ it('Errors when passing a number to a string prop', () => {
 
     document.body.innerHTML = '<div id="myComponent" data-component="basicComponent" data-props=\'{ "aString": 1 }\'></div>';
 
-    expect(() => {
-        JsFusion.start();
-    }).toThrow();
+    assertStartLogsError(JsFusion);
 });
 
 it('Errors when passing a boolean to a string prop', () => {
@@ -221,9 +204,7 @@ it('Errors when passing a boolean to a string prop', () => {
 
     document.body.innerHTML = '<div id="myComponent" data-component="basicComponent" data-props=\'{ "aString": true }\'></div>';
 
-    expect(() => {
-        JsFusion.start();
-    }).toThrow();
+    assertStartLogsError(JsFusion);
 });
 
 it('Errors when passing an array to a string prop', () => {
@@ -231,9 +212,7 @@ it('Errors when passing an array to a string prop', () => {
 
     document.body.innerHTML = '<div id="myComponent" data-component="basicComponent" data-props=\'{ "aString": [1] }\'></div>';
 
-    expect(() => {
-        JsFusion.start();
-    }).toThrow();
+    assertStartLogsError(JsFusion);
 });
 
 it('Errors when passing an object to a string prop', () => {
@@ -241,9 +220,7 @@ it('Errors when passing an object to a string prop', () => {
 
     document.body.innerHTML = '<div id="myComponent" data-component="basicComponent" data-props=\'{ "aString": { "value": 1 } }\'></div>';
 
-    expect(() => {
-        JsFusion.start();
-    }).toThrow();
+    assertStartLogsError(JsFusion);
 });
 
 it('Errors when passing a number to a boolean prop', () => {
@@ -251,9 +228,7 @@ it('Errors when passing a number to a boolean prop', () => {
 
     document.body.innerHTML = '<div id="myComponent" data-component="basicComponent" data-props=\'{ "aBoolean": 1 }\'></div>';
 
-    expect(() => {
-        JsFusion.start();
-    }).toThrow();
+    assertStartLogsError(JsFusion);
 });
 
 it('Errors when passing a string to a boolean prop', () => {
@@ -261,9 +236,7 @@ it('Errors when passing a string to a boolean prop', () => {
 
     document.body.innerHTML = '<div id="myComponent" data-component="basicComponent" data-props=\'{ "aBoolean": "true" }\'></div>';
 
-    expect(() => {
-        JsFusion.start();
-    }).toThrow();
+    assertStartLogsError(JsFusion);
 });
 
 it('Errors when passing an array to a boolean prop', () => {
@@ -271,9 +244,7 @@ it('Errors when passing an array to a boolean prop', () => {
 
     document.body.innerHTML = '<div id="myComponent" data-component="basicComponent" data-props=\'{ "aBoolean": [1] }\'></div>';
 
-    expect(() => {
-        JsFusion.start();
-    }).toThrow();
+    assertStartLogsError(JsFusion);
 });
 
 it('Errors when passing an object to a boolean prop', () => {
@@ -281,9 +252,7 @@ it('Errors when passing an object to a boolean prop', () => {
 
     document.body.innerHTML = '<div id="myComponent" data-component="basicComponent" data-props=\'{ "aBoolean": { "value": 1 } }\'></div>';
 
-    expect(() => {
-        JsFusion.start();
-    }).toThrow();
+    assertStartLogsError(JsFusion);
 });
 
 it('Errors when passing a number to an array prop', () => {
@@ -291,9 +260,7 @@ it('Errors when passing a number to an array prop', () => {
 
     document.body.innerHTML = '<div id="myComponent" data-component="basicComponent" data-props=\'{ "anArray": 1 }\'></div>';
 
-    expect(() => {
-        JsFusion.start();
-    }).toThrow();
+    assertStartLogsError(JsFusion);
 });
 
 it('Errors when passing a string to an array prop', () => {
@@ -301,9 +268,7 @@ it('Errors when passing a string to an array prop', () => {
 
     document.body.innerHTML = '<div id="myComponent" data-component="basicComponent" data-props=\'{ "anArray": "[1]" }\'></div>';
 
-    expect(() => {
-        JsFusion.start();
-    }).toThrow();
+    assertStartLogsError(JsFusion);
 });
 
 it('Errors when passing a boolean to an array prop', () => {
@@ -311,9 +276,7 @@ it('Errors when passing a boolean to an array prop', () => {
 
     document.body.innerHTML = '<div id="myComponent" data-component="basicComponent" data-props=\'{ "anArray": true }\'></div>';
 
-    expect(() => {
-        JsFusion.start();
-    }).toThrow();
+    assertStartLogsError(JsFusion);
 });
 
 it('Errors when passing an object to an array prop', () => {
@@ -321,9 +284,7 @@ it('Errors when passing an object to an array prop', () => {
 
     document.body.innerHTML = '<div id="myComponent" data-component="basicComponent" data-props=\'{ "anArray": { "value": 1 } }\'></div>';
 
-    expect(() => {
-        JsFusion.start();
-    }).toThrow();
+    assertStartLogsError(JsFusion);
 });
 
 it('Errors when passing a number to an object prop', () => {
@@ -331,9 +292,7 @@ it('Errors when passing a number to an object prop', () => {
 
     document.body.innerHTML = '<div id="myComponent" data-component="basicComponent" data-props=\'{ "anObject": 1 }\'></div>';
 
-    expect(() => {
-        JsFusion.start();
-    }).toThrow();
+    assertStartLogsError(JsFusion);
 });
 
 it('Errors when passing a string to an object prop', () => {
@@ -341,9 +300,7 @@ it('Errors when passing a string to an object prop', () => {
 
     document.body.innerHTML = '<div id="myComponent" data-component="basicComponent" data-props=\'{ "anObject": "1" }\'></div>';
 
-    expect(() => {
-        JsFusion.start();
-    }).toThrow();
+    assertStartLogsError(JsFusion);
 });
 
 it('Errors when passing a boolean to an object prop', () => {
@@ -351,9 +308,7 @@ it('Errors when passing a boolean to an object prop', () => {
 
     document.body.innerHTML = '<div id="myComponent" data-component="basicComponent" data-props=\'{ "anObject": true }\'></div>';
 
-    expect(() => {
-        JsFusion.start();
-    }).toThrow();
+    assertStartLogsError(JsFusion);
 });
 
 it('Errors when passing an array to an object prop', () => {
@@ -361,9 +316,7 @@ it('Errors when passing an array to an object prop', () => {
 
     document.body.innerHTML = '<div id="myComponent" data-component="basicComponent" data-props=\'{ "anObject": [1] }\'></div>';
 
-    expect(() => {
-        JsFusion.start();
-    }).toThrow();
+    assertStartLogsError(JsFusion);
 });
 
 it('Overrides a default value when specifying a prop', () => {
@@ -389,9 +342,7 @@ it('Errors when a required property is not provided (no data-props)', () => {
 
     document.body.innerHTML = '<div id="myComponent" data-component="required"></div>';
 
-    expect(() => {
-        JsFusion.start();
-    }).toThrow();
+    assertStartLogsError(JsFusion);
 });
 
 it('Errors when a required property is not provided (incomplete data-props)', () => {
@@ -399,9 +350,7 @@ it('Errors when a required property is not provided (incomplete data-props)', ()
 
     document.body.innerHTML = '<div id="myComponent" data-component="required" data-props=\'{ "otherProp": "hello" }\'></div>';
 
-    expect(() => {
-        JsFusion.start();
-    }).toThrow();
+    assertStartLogsError(JsFusion);
 });
 
 it('Doesn\'t error when a required prop has a default value (no data-props)', () => {

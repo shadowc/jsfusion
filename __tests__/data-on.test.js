@@ -1,6 +1,7 @@
 import { Runtime } from '../dist/runtime.min';
 import CounterComponent from './components/counter-component';
 import { assertEventHandlers } from './helpers/assert-event-handlers';
+import { assertStartLogsError } from './helpers/assert-start-logs-error';
 
 import './helpers/mutation-observer-mock';
 
@@ -13,9 +14,7 @@ beforeEach(() => {
 it('Errors when we pass a bad syntax for a data-on attribute', () => {
     document.body.innerHTML = '<div data-on="bad data bind prop"></div>';
 
-    expect(() => {
-        JsFusion.start();
-    }).toThrow();
+    assertStartLogsError(JsFusion);
 });
 
 it('Errors when the on component doesn\'t exist.', () => {
@@ -23,9 +22,7 @@ it('Errors when the on component doesn\'t exist.', () => {
 
     document.body.innerHTML = '<div data-component="counter" data-on="click:otherComponent.handleClick"></div>';
 
-    expect(() => {
-        JsFusion.start();
-    }).toThrow();
+    assertStartLogsError(JsFusion);
 });
 
 it('Errors when the component function doesn\'t exist.', () => {
@@ -33,9 +30,7 @@ it('Errors when the component function doesn\'t exist.', () => {
 
     document.body.innerHTML = '<div data-component="counter" data-on="click:counter.nonexistent"></div>';
 
-    expect(() => {
-        JsFusion.start();
-    }).toThrow();
+    assertStartLogsError(JsFusion);
 });
 
 it('Should add a click event to a component', () => {

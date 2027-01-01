@@ -653,7 +653,11 @@ var Runtime = class {
 		const attributeList = Object.keys(this.observableAttributes.attributes);
 		attributeList.forEach((attributeName) => {
 			document.body.querySelectorAll("*[" + attributeName + "]").forEach((componentElement) => {
-				this.observableAttributes.attributes[attributeName].handleAttribute(attributeName, componentElement);
+				try {
+					this.observableAttributes.attributes[attributeName].handleAttribute(attributeName, componentElement);
+				} catch (e) {
+					console.error(`Error processing ${attributeName} on`, componentElement, e);
+				}
 			});
 		});
 		this.mutationObserver.observe(document.body, {
@@ -690,7 +694,14 @@ var Runtime = class {
 		this.createdComponentsQueue.push(this.componentRegistry[this.componentRegistry.length - 1].component);
 	}
 	flushCreatedComponentQueue() {
-		while (this.createdComponentsQueue.length) this.createdComponentsQueue.pop().onCreated();
+		while (this.createdComponentsQueue.length) {
+			const component = this.createdComponentsQueue.pop();
+			try {
+				component.onCreated();
+			} catch (e) {
+				console.error(`Error in onCreated of "${component.componentName}" on`, component.element, e);
+			}
+		}
 	}
 	destroyComponentRegistry(index) {
 		if (index >= 0 && index < this.componentRegistry.length) {
